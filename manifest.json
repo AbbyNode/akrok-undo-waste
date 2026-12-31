@@ -1,0 +1,9 @@
+{
+  "name": "GrukliBloodForBloodAnyTarget",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/AbbyNode/akrok-undo-waste",
+  "description": "Restores Blood for Blood's ability to target any monster.",
+  "dependencies": [
+    "BepInEx-BepInExPack_AcrossTheObelisk-5.4.23"
+  ]
+}
