@@ -1,10 +1,10 @@
 {
   "name": "GrukliBloodForBloodAnyTarget",
-  "version_number": "1.1.0",
+  "version_number": "1.2.0",
   "website_url": "https://github.com/AbbyNode/akrok-undo-waste",
   "description": "Restores Blood for Blood's ability to target any monster using Obeliskial Content.",
   "dependencies": [
-    "meds-Obeliskial_Content-1.7.13",
-    "meds-Obeliskial_Essentials-2.0.5"
+    "Shazixnar-Obeliskial_Essentials-2.0.6",
+    "Shazixnar-Obeliskial_Content-1.7.16"
   ]
 }
