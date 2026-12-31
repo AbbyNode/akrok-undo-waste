@@ -1,6 +1,7 @@
+
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
@@ -17,6 +18,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- BepInEx -->
     <Reference Include="0Harmony">
       <HintPath>$(BepInExCoreDir)/0Harmony.dll</HintPath>
       <Private>false</Private>
@@ -25,8 +27,16 @@
       <HintPath>$(BepInExCoreDir)/BepInEx.dll</HintPath>
       <Private>false</Private>
     </Reference>
+
+    <!-- Across the Obelisk -->
     <Reference Include="Assembly-CSharp">
       <HintPath>$(GameManagedDir)/Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Unity -->
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManagedDir)/UnityEngine.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
@@ -36,17 +46,26 @@
   </ItemGroup>
 
   <Target Name="ValidateGameReferences" BeforeTargets="ResolveReferences">
-    <Error Condition="'$(GameDir)' == ''" Text="Set GameDir to your Across the Obelisk installation directory." />
-    <Error Condition="!Exists('$(BepInExCoreDir)/BepInEx.dll')" Text="BepInEx was not found under $(BepInExCoreDir)." />
-    <Error Condition="!Exists('$(BepInExCoreDir)/0Harmony.dll')" Text="Harmony was not found under $(BepInExCoreDir)." />
-    <Error Condition="!Exists('$(GameManagedDir)/Assembly-CSharp.dll')" Text="Assembly-CSharp.dll was not found under $(GameManagedDir)." />
-    <Error Condition="!Exists('$(GameManagedDir)/UnityEngine.CoreModule.dll')" Text="UnityEngine.CoreModule.dll was not found under $(GameManagedDir)." />
+    <Error Condition="'$(GameDir)' == ''"
+           Text="Set GameDir to your Across the Obelisk installation directory." />
+    <Error Condition="!Exists('$(BepInExCoreDir)/BepInEx.dll')"
+           Text="BepInEx was not found under $(BepInExCoreDir)." />
+    <Error Condition="!Exists('$(BepInExCoreDir)/0Harmony.dll')"
+           Text="Harmony was not found under $(BepInExCoreDir)." />
+    <Error Condition="!Exists('$(GameManagedDir)/Assembly-CSharp.dll')"
+           Text="Assembly-CSharp.dll was not found under $(GameManagedDir)." />
+    <Error Condition="!Exists('$(GameManagedDir)/UnityEngine.dll')"
+           Text="UnityEngine.dll was not found under $(GameManagedDir)." />
+    <Error Condition="!Exists('$(GameManagedDir)/UnityEngine.CoreModule.dll')"
+           Text="UnityEngine.CoreModule.dll was not found under $(GameManagedDir)." />
   </Target>
 
   <Target Name="CopyPackageMetadata" AfterTargets="Build">
-    <Copy SourceFiles="$(MSBuildProjectDirectory)/../manifest.json;$(MSBuildProjectDirectory)/../icon.png"
-          DestinationFolder="$(MSBuildProjectDirectory)/../package" />
-    <Copy SourceFiles="$(MSBuildProjectDirectory)/../MOD_README.md"
-          DestinationFiles="$(MSBuildProjectDirectory)/../package/README.md" />
+    <Copy
+      SourceFiles="$(MSBuildProjectDirectory)/../manifest.json;$(MSBuildProjectDirectory)/../icon.png"
+      DestinationFolder="$(MSBuildProjectDirectory)/../package" />
+    <Copy
+      SourceFiles="$(MSBuildProjectDirectory)/../MOD_README.md"
+      DestinationFiles="$(MSBuildProjectDirectory)/../package/README.md" />
   </Target>
 </Project>
